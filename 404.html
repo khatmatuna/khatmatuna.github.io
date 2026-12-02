@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZP3fqLijtIK3Ft3d/41HHIbpNnlhy8A53dAeiBv93lQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src https:; connect-src 'self' https://c--d7c0a4c8-54f7-40ec-922b-c0dbccc1fd5f-prod.lovable.cloud; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-U+LCZZZgLJJvIqu7ZlTx68sddEtWvKtXzJuLDWYoZu8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src https:; connect-src 'self' https://c--d7c0a4c8-54f7-40ec-922b-c0dbccc1fd5f-prod.lovable.cloud; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>ختمتنا — نقرأ القرآن معًا كل يوم حتى نختم</title>
-    <meta name="description" content="اختم القرآن كاملًا بوِرد صغير كل يوم: نحفظ مكانك ونعدّ سلسلة أيامك، وختمة جماعية مع أهلك كل واحد بجزء، وأذكار الصباح والمساء بعدّاد، وأدعية كل موقف، والسبحة، ومواقيت الصلاة واتجاه القبلة. مجاني وخيري، بلا إعلانات ولا تسجيل." />
+    <meta name="description" content="اختم القرآن كاملًا بوِرد صغير كل يوم: نحفظ مكانك ونعدّ سلسلة أيامك، وختمة جماعية مع أهلك كل واحد بجزء، وأذكار الصباح والمساء بعدّاد، وأدعية المواقف اليومية، والسبحة، ومواقيت الصلاة واتجاه القبلة. مجاني وخيري، بلا إعلانات ولا تسجيل." />
     <meta name="theme-color" content="#070d20" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -27,7 +27,7 @@
       {"@context": "https://schema.org", "@type": "WebSite", "name": "ختمتنا", "url": "https://khatmatuna.github.io/", "inLanguage": "ar", "description": "اختم القرآن كاملًا بوِرد يومي من مصحف المدينة مع التلاوة والتفسير: نحفظ مكانك ونعدّ سلسلة أيامك، وختمة جماعية مع أهلك. مجاني بلا إعلانات."}
     </script>
     <script>
-      // Reading pages (and the adhkar, which open with Ayat al-Kursi) are drawn in the Mushaf font, the biggest file of the site:
+      // Reading pages (the adhkar, which open with Ayat al-Kursi, and the home page, which shows a page of the Mushaf) are drawn in the Mushaf font, the biggest file of the site:
       // ask for it now, at low priority, so it comes right after the app's own files instead of after the page is drawn.
       // A WhatsApp group's page fetches it quietly, so the juz opens at once when tapped. Browsers without fetch priorities
       // skip this: there the font would compete with the app.
@@ -35,7 +35,7 @@
         try {
           if (!("fetchPriority" in HTMLLinkElement.prototype)) return;
           var h = location.hash,
-            rel = /^#\/(wird|juz\/|mushaf\/\d|c\/[^/]+\/(read|juz\/)|adhkar|duas\/travel)/.test(h) || (h === "#/my" && localStorage.getItem("khatmatuna.me")) ? "preload" : /^#\/j\//.test(h) ? "prefetch" : "";
+            rel = /^#\/(wird|juz\/|mushaf\/\d|c\/[^/]+\/(read|juz\/)|adhkar|duas\/travel)/.test(h) || (h === "#/my" && localStorage.getItem("khatmatuna.me")) || ((h === "" || h === "#/") && location.pathname === "/") ? "preload" : /^#\/j\//.test(h) ? "prefetch" : "";
           if (rel) {
             var l = document.createElement("link");
             l.rel = rel;
@@ -53,8 +53,8 @@
     <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <script type="module" crossorigin src="/assets/index-De_wY3og.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DdeE7N71.css">
+    <script type="module" crossorigin src="/assets/index-BxtYPyQy.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DhiV_rmV.css">
   </head>
   <body>
     <div id="root"></div>
